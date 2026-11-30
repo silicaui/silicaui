@@ -17,7 +17,7 @@ export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs" && ENABLED) {
     try {
       const { registerWizeLens } = await import("@wizeworks/lens-node/next");
-      registerWizeLens({ serviceName: "silicaui-site", enabled: true });
+      registerWizeLens({ service: "silicaui-site", enabled: true });
     } catch (err) {
       console.warn("[wizelens] tracing did not start", err);
     }
