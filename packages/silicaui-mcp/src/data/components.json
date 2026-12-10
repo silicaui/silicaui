@@ -7276,7 +7276,7 @@
             "name": "side",
             "optional": true,
             "type": "DrawerSide",
-            "doc": "Edge the drawer slides from. Default `left`."
+            "doc": "Edge the drawer slides from. Default `left`. A `left`/`right` panel is full height and 20rem wide; a `top`/`bottom` sheet is full width and as tall as its content, up to 85% of the viewport (then it scrolls). Pass a height class (`className=\"h-96\"`) for a fixed-height sheet."
           },
           {
             "name": "backdropClassName",
@@ -8211,7 +8211,7 @@
     "package": "@wizeworks/silicaui-react",
     "category": "Advanced / composite",
     "sourceFile": "silicaui-react/src/command-palette.tsx",
-    "description": "CommandPalette — a ⌘K launcher. Feed it a flat `items` list (optionally grouped); it filters as you type, moves the highlight with ↑/↓, runs the active command on Enter, and closes on Escape or backdrop click. Opens on ⌘K/Ctrl+K by default, or drive it with `open`/`onOpenChange`. THEME ISLANDS. This surface portals to `document.body`, so its nearest `[data-theme]` is the one on `<html>`, not the island it was opened from — a dialog opened inside a dark panel comes up in the page's theme, silently, and nothing errors. Wrap the region in `<PortalContainerProvider container={islandEl}>`, or pass `popupProps={{ \"data-theme\": \"…\" }}` on the components that take one.",
+    "description": "CommandPalette — a ⌘K launcher. Feed it a flat `items` list (optionally grouped); it filters as you type, moves the highlight with ↑/↓, runs the active command on Enter, and closes on Escape or backdrop click. Opens on ⌘K/Ctrl+K by default, or drive it with `open`/`onOpenChange`. The search text can be read or driven with `query`/`onQueryChange`. For results from a server, pass `filter={false}` and feed the matches back as `items`. The search box is an ARIA combobox over the listbox, so a screen reader announces the highlighted row as the arrow keys move it. `label` and `inputLabel` name the dialog and the search box in the app's language. <CommandPalette items={results} query={q} onQueryChange={setQ} filter={false} label=\"Paleta de comandos\" inputLabel=\"Buscar comandos\" /> THEME ISLANDS. This surface portals to `document.body`, so its nearest `[data-theme]` is the one on `<html>`, not the island it was opened from — a dialog opened inside a dark panel comes up in the page's theme, silently, and nothing errors. Wrap the region in `<PortalContainerProvider container={islandEl}>`, or pass `popupProps={{ \"data-theme\": \"…\" }}` on the components that take one.",
     "props": [
       {
         "name": "CommandPaletteProps",
@@ -8241,6 +8241,30 @@
             "doc": ""
           },
           {
+            "name": "query",
+            "optional": true,
+            "type": "string",
+            "doc": "Controlled search text. Pair with `onQueryChange` to load results from a server, or to show some groups only once something is typed."
+          },
+          {
+            "name": "defaultQuery",
+            "optional": true,
+            "type": "string",
+            "doc": "Uncontrolled initial search text, and the text the box is reset to each time the palette opens. Defaults to `\"\"`."
+          },
+          {
+            "name": "onQueryChange",
+            "optional": true,
+            "type": "(query: string) => void",
+            "doc": "Fires with the new search text on every keystroke, and when the palette resets it on opening."
+          },
+          {
+            "name": "filter",
+            "optional": true,
+            "type": "false | ((item: CommandItem, query: string) => boolean)",
+            "doc": "Which `items` to show for the current query. By default an item shows when its label, description, group or keywords contain the query, and every item shows while the query is empty. Pass a function to decide yourself (it is called for every item, even with an empty query), or `false` to show `items` exactly as given, for results already filtered on a server."
+          },
+          {
             "name": "placeholder",
             "optional": true,
             "type": "string",
@@ -8251,6 +8275,18 @@
             "optional": true,
             "type": "string",
             "doc": "Shown when nothing matches."
+          },
+          {
+            "name": "label",
+            "optional": true,
+            "type": "string",
+            "doc": "Accessible name of the palette dialog. Defaults to `\"Command palette\"`."
+          },
+          {
+            "name": "inputLabel",
+            "optional": true,
+            "type": "string",
+            "doc": "Accessible name of the search box. Defaults to `\"Search commands\"`."
           },
           {
             "name": "hotkey",
@@ -8267,7 +8303,7 @@
         ]
       }
     ],
-    "usageExample": "import { useState } from \"react\";\nimport { CommandPalette, Button } from \"@wizeworks/silicaui-react\";\nimport type { CommandItem } from \"@wizeworks/silicaui-react\";\nimport { Section, Row } from \"../lib/Section\";\n\nexport function CommandPaletteDemo() {\n    const [open, setOpen] = useState(false);\n    const [lastCommand, setLastCommand] = useState<string | null>(null);\n\n    const items: CommandItem[] = [\n        {\n            id: \"new-page\",\n            label: \"Create new page\",\n            description: \"Add a blank page to this site\",\n            group: \"Actions\",\n            shortcut: \"⌘N\",\n            onSelect: () => setLastCommand(\"Create new page\"),\n        },\n        {\n            id: \"invite\",\n            label: \"Invite teammate\",\n            group: \"Actions\",\n            keywords: [\"member\", \"user\", \"collaborator\"],\n            onSelect: () => setLastCommand(\"Invite teammate\"),\n        },\n        {\n            id: \"theme-light\",\n            label: \"Switch to light theme\",\n            group: \"Preferences\",\n            onSelect: () => setLastCommand(\"Switch to light theme\"),\n        },\n        {\n            id: \"theme-dark\",\n            label: \"Switch to dark theme\",\n            group: \"Preferences\",\n            onSelect: () => setLastCommand(\"Switch to dark theme\"),\n        },\n        {\n            id: \"billing\",\n            label: \"Open billing settings\",\n            group: \"Preferences\",\n            disabled: true,\n            onSelect: () => setLastCommand(\"Open billing settings\"),\n        },\n    ];\n\n    return (\n        <Section title=\"Real use · ⌘K launcher (try the hotkey too)\">\n            <Row>\n                <Button color=\"primary\" onClick={() => setOpen(true)}>\n                    Open command palette\n                </Button>\n                {lastCommand && (\n                    <span className=\"text-sm opacity-70\">Ran: {lastCommand}</span>\n                )}\n            </Row>\n            <CommandPalette items={items} open={open} onOpenChange={setOpen} />\n        </Section>\n    );\n}"
+    "usageExample": "import { useMemo, useState } from \"react\";\nimport { CommandPalette, Button } from \"@wizeworks/silicaui-react\";\nimport type { CommandItem } from \"@wizeworks/silicaui-react\";\nimport { Section, Row } from \"../lib/Section\";\n\nexport function CommandPaletteDemo() {\n    const [open, setOpen] = useState(false);\n    const [lastCommand, setLastCommand] = useState<string | null>(null);\n\n    const items: CommandItem[] = [\n        {\n            id: \"new-page\",\n            label: \"Create new page\",\n            description: \"Add a blank page to this site\",\n            group: \"Actions\",\n            shortcut: \"⌘N\",\n            onSelect: () => setLastCommand(\"Create new page\"),\n        },\n        {\n            id: \"invite\",\n            label: \"Invite teammate\",\n            group: \"Actions\",\n            keywords: [\"member\", \"user\", \"collaborator\"],\n            onSelect: () => setLastCommand(\"Invite teammate\"),\n        },\n        {\n            id: \"theme-light\",\n            label: \"Switch to light theme\",\n            group: \"Preferences\",\n            onSelect: () => setLastCommand(\"Switch to light theme\"),\n        },\n        {\n            id: \"theme-dark\",\n            label: \"Switch to dark theme\",\n            group: \"Preferences\",\n            onSelect: () => setLastCommand(\"Switch to dark theme\"),\n        },\n        {\n            id: \"billing\",\n            label: \"Open billing settings\",\n            group: \"Preferences\",\n            disabled: true,\n            onSelect: () => setLastCommand(\"Open billing settings\"),\n        },\n    ];\n\n    return (\n        <>\n            <Section title=\"Real use · ⌘K launcher (try the hotkey too)\">\n                <Row>\n                    <Button color=\"primary\" onClick={() => setOpen(true)}>\n                        Open command palette\n                    </Button>\n                    {lastCommand && (\n                        <span className=\"text-sm\">Ran: {lastCommand}</span>\n                    )}\n                </Row>\n                <CommandPalette items={items} open={open} onOpenChange={setOpen} />\n            </Section>\n            <ControlledQuerySection />\n        </>\n    );\n}\n\nconst PEOPLE = [\"Ana Ruiz\", \"Ben Okafor\", \"Chen Wei\", \"Dana Fox\", \"Eli Novak\"];\n\n/**\n * The app owns the query: `onQueryChange` reports each keystroke, the matches\n * come back as `items` (here from a local list standing in for a server), and\n * `filter={false}` shows them as given. People appear only once something is\n * typed. `label` and `inputLabel` name the dialog and box in Spanish.\n */\nfunction ControlledQuerySection() {\n    const [open, setOpen] = useState(false);\n    const [query, setQuery] = useState(\"\");\n\n    const items = useMemo<CommandItem[]>(() => {\n        const q = query.trim().toLowerCase();\n        const actions: CommandItem[] = [\n            { id: \"new\", label: \"Nueva factura\", group: \"Acciones\" },\n            { id: \"settings\", label: \"Ajustes\", group: \"Acciones\" },\n        ].filter((it) => !q || it.label.toLowerCase().includes(q));\n        const people: CommandItem[] = q\n            ? PEOPLE.filter((name) => name.toLowerCase().includes(q)).map((name) => ({\n                  id: name,\n                  label: name,\n                  group: \"Personas\",\n              }))\n            : [];\n        return [...actions, ...people];\n    }, [query]);\n\n    return (\n        <Section title=\"Controlled query · results from the app, Spanish labels\">\n            <Row>\n                <Button onClick={() => setOpen(true)}>Abrir paleta</Button>\n                <span className=\"text-sm\">Query: {query || \"(empty)\"}</span>\n            </Row>\n            <CommandPalette\n                items={items}\n                open={open}\n                onOpenChange={setOpen}\n                query={query}\n                onQueryChange={setQuery}\n                filter={false}\n                hotkey={false}\n                label=\"Paleta de comandos\"\n                inputLabel=\"Buscar comandos\"\n                placeholder=\"Escribe un comando o busca…\"\n                emptyMessage=\"Sin resultados.\"\n            />\n        </Section>\n    );\n}"
   },
   {
     "name": "Dropzone",
@@ -12654,6 +12690,7 @@
       "calendar-nav",
       "calendar-neutral",
       "calendar-popup",
+      "calendar-positioner",
       "calendar-primary",
       "calendar-secondary",
       "calendar-success",
@@ -13160,6 +13197,7 @@
       "dropdown-item",
       "dropdown-item-arrow",
       "dropdown-label",
+      "dropdown-positioner",
       "dropdown-separator"
     ]
   },
@@ -13986,6 +14024,7 @@
       "popover",
       "popover-arrow",
       "popover-description",
+      "popover-positioner",
       "popover-title"
     ],
     "compoundSelectors": [
@@ -14032,7 +14071,8 @@
     "root": "preview-card",
     "classes": [
       "preview-card",
-      "preview-card-arrow"
+      "preview-card-arrow",
+      "preview-card-positioner"
     ],
     "compoundSelectors": [
       ".preview-card-arrow[data-side=\"top\"]",
@@ -14407,6 +14447,7 @@
       "select-item-indicator",
       "select-placeholder",
       "select-popup",
+      "select-positioner",
       "select-scroll-arrow",
       "select-separator",
       "select-trigger",
@@ -15146,7 +15187,8 @@
     "root": "tooltip",
     "classes": [
       "tooltip",
-      "tooltip-arrow"
+      "tooltip-arrow",
+      "tooltip-positioner"
     ],
     "compoundSelectors": [
       ".tooltip-arrow[data-side=\"top\"]",

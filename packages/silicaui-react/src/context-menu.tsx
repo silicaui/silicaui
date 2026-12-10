@@ -84,6 +84,7 @@ export function ContextMenuContent({
   return (
     <BaseContextMenu.Portal container={portalContainer}>
       <BaseContextMenu.Positioner
+        className={cx(sc("dropdown-positioner"))}
         side={side}
         align={align}
         sideOffset={sideOffset}

@@ -40,7 +40,12 @@ export function DrawerClose({ children }: { children: React.ReactElement }) {
 export interface DrawerContentProps
   extends Omit<Styled<typeof BaseDialog.Popup>, "children"> {
   children?: React.ReactNode;
-  /** Edge the drawer slides from. Default `left`. */
+  /**
+   * Edge the drawer slides from. Default `left`. A `left`/`right` panel is full
+   * height and 20rem wide; a `top`/`bottom` sheet is full width and as tall as
+   * its content, up to 85% of the viewport (then it scrolls). Pass a height
+   * class (`className="h-96"`) for a fixed-height sheet.
+   */
   side?: DrawerSide;
   /** Class for the backdrop layer. */
   backdropClassName?: string;

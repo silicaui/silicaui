@@ -17,6 +17,14 @@ export function tooltip(prefix = "") {
   const sel = (suffix = "") => `.${prefix}tooltip${suffix}`;
 
   return {
+    // Base UI's Positioner wraps the popup and is positioned with a transform,
+    // which makes it a stacking context: the popup's own z-index only ranks it
+    // INSIDE that wrapper. Without a layer here, a tooltip opened inside a Dialog or
+    // Drawer drew underneath it. The React layer puts this class on the Positioner.
+    [sel("-positioner")]: {
+      zIndex: "var(--z-tooltip, 80)",
+    },
+
     // The popup surface.
     [sel()]: {
       zIndex: "var(--z-tooltip, 80)",

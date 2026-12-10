@@ -91,7 +91,7 @@ export function Tooltip({
         closeDelay={closeDelay}
       />
       <BaseTooltip.Portal container={portalContainer}>
-        <BaseTooltip.Positioner side={side} align={align} sideOffset={sideOffset} {...positioning}>
+        <BaseTooltip.Positioner className={cx(sc("tooltip-positioner"))} side={side} align={align} sideOffset={sideOffset} {...positioning}>
           <BaseTooltip.Popup {...popupProps} className={cx(sc("tooltip"), className)}>
             {arrow && <BaseTooltip.Arrow className={cx(sc("tooltip-arrow"))} />}
             {content}

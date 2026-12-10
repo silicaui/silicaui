@@ -83,6 +83,7 @@ export function PreviewCard({
       />
       <BasePreviewCard.Portal container={portalContainer}>
         <BasePreviewCard.Positioner
+          className={cx(sc("preview-card-positioner"))}
           side={side}
           align={align}
           sideOffset={sideOffset}

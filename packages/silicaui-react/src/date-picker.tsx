@@ -92,6 +92,7 @@ function DatePopup({
   return (
     <BasePopover.Portal container={portalContainer}>
       <BasePopover.Positioner
+        className={cx(sc("calendar-positioner"))}
         side={side}
         align={align}
         sideOffset={sideOffset}

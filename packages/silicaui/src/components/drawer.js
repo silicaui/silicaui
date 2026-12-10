@@ -40,6 +40,10 @@ export function drawer(prefix = "") {
       transition: "transform 0.3s ease",
 
       // Left (default) & right occupy full height; top & bottom full width.
+      // A top/bottom sheet sizes to its content (a short action sheet stays
+      // short) and scrolls past 85% of the visible viewport. It used to be a
+      // fixed 16rem, so a sheet could not fit what it held. Give the popup a
+      // height utility (`h-96`) for a fixed size.
       '&[data-side="left"], &[data-side="right"]': {
         insetBlock: "0",
         width: "20rem",
@@ -49,8 +53,8 @@ export function drawer(prefix = "") {
       '&[data-side="right"]': { insetInlineEnd: "0" },
       '&[data-side="top"], &[data-side="bottom"]': {
         insetInline: "0",
-        height: "16rem",
-        maxHeight: "85vh",
+        height: "auto",
+        maxHeight: "85dvh",
       },
       '&[data-side="top"]': { insetBlockStart: "0" },
       '&[data-side="bottom"]': { insetBlockEnd: "0" },

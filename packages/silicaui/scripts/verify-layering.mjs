@@ -99,6 +99,26 @@ for (const p of POPOVERS) {
   ok(layer[p] > layer.lightbox, `${p} (${layer[p]}) sits above lightbox (${layer.lightbox})`);
   ok(layer[p] > layer.commandPalette, `${p} (${layer[p]}) sits above command-palette (${layer.commandPalette})`);
 }
+// The popup's z-index is not enough on its own. Base UI's Positioner wraps the
+// popup and is placed with a transform, so it is a stacking context of its own:
+// a popup at 70 inside a wrapper with no z-index ranks as 0 against a Dialog at
+// 51, and a Select list drew under the Dialog it was opened from. Each floating
+// family must layer its POSITIONER, and the React layer must put the class on it
+// (silicaui-react/verify-positioner-layer.mjs checks that half).
+const POSITIONERS = [
+  ["select-menu", selectMenu(), ".select-positioner", "dialog"],
+  ["dropdown", dropdown(), ".dropdown-positioner", "dialog"],
+  ["popover", popover(), ".popover-positioner", "dialog"],
+  ["navigation-menu", navigationMenu(), ".navigation-menu-positioner", "dialog"],
+  ["preview-card", previewCard(), ".preview-card-positioner", "dialog"],
+  ["calendar", calendar(COLORS), ".calendar-positioner", "dialog"],
+  ["tooltip", tooltip(), ".tooltip-positioner", "dropdown"],
+];
+for (const [name, rules, cls, below] of POSITIONERS) {
+  const pz = z(rules[cls]?.zIndex);
+  ok(pz > layer[below], `${name}: ${cls} (${pz}) sits above ${below} (${layer[below]})`);
+  ok(pz > layer.drawer, `${name}: ${cls} (${pz}) sits above drawer (${layer.drawer})`);
+}
 ok(layer.dialog > layer.drawer, `dialog (${layer.dialog}) sits above drawer (${layer.drawer})`);
 ok(layer.tooltip > layer.dropdown, `tooltip (${layer.tooltip}) sits above popovers (${layer.dropdown})`);
 ok(layer.toast === Math.max(...Object.values(layer)), `toast (${layer.toast}) outranks everything`);

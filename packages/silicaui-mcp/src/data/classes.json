@@ -150,6 +150,7 @@
     "calendar-nav",
     "calendar-neutral",
     "calendar-popup",
+    "calendar-positioner",
     "calendar-primary",
     "calendar-secondary",
     "calendar-success",
@@ -377,6 +378,7 @@
     "dropdown-item",
     "dropdown-item-arrow",
     "dropdown-label",
+    "dropdown-positioner",
     "dropdown-separator"
   ],
   "dropzone": [
@@ -732,6 +734,7 @@
     "popover",
     "popover-arrow",
     "popover-description",
+    "popover-positioner",
     "popover-title"
   ],
   "power-search": [
@@ -752,7 +755,8 @@
   ],
   "preview-card": [
     "preview-card",
-    "preview-card-arrow"
+    "preview-card-arrow",
+    "preview-card-positioner"
   ],
   "progress": [
     "progress",
@@ -901,6 +905,7 @@
     "select-item-indicator",
     "select-placeholder",
     "select-popup",
+    "select-positioner",
     "select-scroll-arrow",
     "select-separator",
     "select-trigger",
@@ -1194,7 +1199,8 @@
   ],
   "tooltip": [
     "tooltip",
-    "tooltip-arrow"
+    "tooltip-arrow",
+    "tooltip-positioner"
   ],
   "tree-view": [
     "tree",

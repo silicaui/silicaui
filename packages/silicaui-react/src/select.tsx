@@ -251,6 +251,7 @@ export function Select({
 
       <BaseSelect.Portal container={portalContainer}>
         <BaseSelect.Positioner
+          className={cx(sc("select-positioner"))}
           side={side}
           align={align}
           sideOffset={sideOffset}
