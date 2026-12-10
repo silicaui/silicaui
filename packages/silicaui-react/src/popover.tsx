@@ -83,7 +83,7 @@ export function PopoverContent({
   const [positioning, popupProps] = splitPositioning(rest);
   return (
     <BasePopover.Portal container={portalContainer}>
-      <BasePopover.Positioner side={side} align={align} sideOffset={sideOffset} {...positioning}>
+      <BasePopover.Positioner className={cx(sc("popover-positioner"))} side={side} align={align} sideOffset={sideOffset} {...positioning}>
         <BasePopover.Popup className={cx(sc("popover"), className)} {...popupProps}>
           {arrow && <BasePopover.Arrow className={cx(sc("popover-arrow"))} />}
           {children}

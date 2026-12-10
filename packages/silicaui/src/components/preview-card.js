@@ -14,6 +14,14 @@ export function previewCard(prefix = "") {
   const sel = (suffix = "") => `.${prefix}preview-card${suffix}`;
 
   return {
+    // Base UI's Positioner wraps the popup and is positioned with a transform,
+    // which makes it a stacking context: the popup's own z-index only ranks it
+    // INSIDE that wrapper. Without a layer here, a preview card opened inside a Dialog or
+    // Drawer drew underneath it. The React layer puts this class on the Positioner.
+    [sel("-positioner")]: {
+      zIndex: "var(--z-popover, 70)",
+    },
+
     [sel()]: {
       zIndex: "var(--z-popover, 70)",
       width: "max-content",

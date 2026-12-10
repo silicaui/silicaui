@@ -72,7 +72,7 @@ export function DropdownMenuContent({
   const [positioning, popupProps] = splitPositioning(rest);
   return (
     <BaseMenu.Portal container={portalContainer}>
-      <BaseMenu.Positioner side={side} align={align} sideOffset={sideOffset} {...positioning}>
+      <BaseMenu.Positioner className={cx(sc("dropdown-positioner"))} side={side} align={align} sideOffset={sideOffset} {...positioning}>
         <BaseMenu.Popup className={cx(sc("dropdown"), className)} {...popupProps}>
           {children}
         </BaseMenu.Popup>

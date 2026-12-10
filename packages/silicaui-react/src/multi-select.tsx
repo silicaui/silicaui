@@ -41,6 +41,23 @@ function defaultLabel(item: unknown): React.ReactNode {
   return String(item);
 }
 
+/**
+ * Enter in the MultiSelect's search box never submits the surrounding form.
+ *
+ * Base UI's Combobox picks the highlighted item on Enter, and with nothing
+ * highlighted it lets the key through on purpose so a single-value combobox can
+ * submit. In a MultiSelect that reads as a bug: someone types a few letters,
+ * presses Enter to add the match, and the whole form submits half-filled.
+ * Cancelling the default here blocks only the implicit submit; Base UI's own
+ * handler still runs after this one, so a highlighted item is still added and
+ * the list still closes. Skipped mid-composition, where Enter confirms an IME
+ * candidate.
+ */
+function preventEnterSubmit(event: React.KeyboardEvent<HTMLInputElement>) {
+  if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+  event.preventDefault();
+}
+
 export interface MultiSelectItemProps
   extends Omit<Styled<typeof BaseCombobox.Item>, "children"> {
   value: unknown;
@@ -193,6 +210,7 @@ export function MultiSelect({
           <BaseCombobox.Input
             id={id}
             placeholder={placeholder}
+            onKeyDown={preventEnterSubmit}
             className={cx(sc("multi-select-input"))}
             {...ariaProps}
           />
@@ -209,7 +227,7 @@ export function MultiSelect({
       </div>
 
       <BaseCombobox.Portal container={portalContainer}>
-        <BaseCombobox.Positioner side={side} align={align} sideOffset={sideOffset} {...positioning}>
+        <BaseCombobox.Positioner className={cx(sc("select-positioner"))} side={side} align={align} sideOffset={sideOffset} {...positioning}>
           <BaseCombobox.Popup className={cx(sc("select-popup"), popupClassName)}>
             <BaseCombobox.Empty className={cx(sc("combobox-empty"))}>
               {emptyMessage}

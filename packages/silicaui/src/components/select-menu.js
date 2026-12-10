@@ -72,6 +72,14 @@ export function selectMenu(prefix = "") {
       transform: "rotate(180deg)",
     },
 
+    // Base UI's Positioner wraps the popup and is positioned with a transform,
+    // which makes it a stacking context: the popup's own z-index only ranks it
+    // INSIDE that wrapper. Without a layer here, a Select, Combobox, MultiSelect or Autocomplete list opened inside a Dialog or
+    // Drawer drew underneath it. The React layer puts this class on the Positioner.
+    [sel("-positioner")]: {
+      zIndex: "var(--z-popover, 70)",
+    },
+
     // Portalled popup surface — width matches the trigger, height is capped.
     [sel("-popup")]: {
       zIndex: "var(--z-popover, 70)",

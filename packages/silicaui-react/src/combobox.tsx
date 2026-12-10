@@ -210,7 +210,7 @@ export function Combobox({
       </div>
 
       <BaseCombobox.Portal container={portalContainer}>
-        <BaseCombobox.Positioner side={side} align={align} sideOffset={sideOffset} {...positioning}>
+        <BaseCombobox.Positioner className={cx(sc("select-positioner"))} side={side} align={align} sideOffset={sideOffset} {...positioning}>
           <BaseCombobox.Popup {...popupProps} className={cx(sc("select-popup"), popupClassName)}>
             <BaseCombobox.Empty className={cx(sc("combobox-empty"))}>
               {emptyMessage}

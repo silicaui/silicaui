@@ -164,6 +164,7 @@ export function Autocomplete({
 
       <BaseAutocomplete.Portal container={portalContainer}>
         <BaseAutocomplete.Positioner
+          className={cx(sc("select-positioner"))}
           side={side}
           align={align}
           sideOffset={sideOffset}

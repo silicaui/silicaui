@@ -183,6 +183,14 @@ export function calendar(colors, prefix = "") {
       },
     },
 
+    // Base UI's Positioner wraps the popup and is positioned with a transform,
+    // which makes it a stacking context: the popup's own z-index only ranks it
+    // INSIDE that wrapper. Without a layer here, a DatePicker's calendar opened inside a Dialog or
+    // Drawer drew underneath it. The React layer puts this class on the Positioner.
+    [sel("-positioner")]: {
+      zIndex: "var(--z-popover, 70)",
+    },
+
     // Portalled popup surface for the DatePicker (mirrors the dropdown surface).
     [sel("-popup")]: {
       zIndex: "var(--z-popover, 70)",
