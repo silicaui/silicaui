@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   AppShell,
   AppShellSidebar,
@@ -92,6 +92,7 @@ export function DocsShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [paletteOpen, setPaletteOpen] = useState(false);
   // The phone nav. Controlled rather than using `DrawerTrigger`, because picking
   // a component has to close it — a drawer left open over the page you just
@@ -108,11 +109,16 @@ export function DocsShell({
         group: link.group,
         description: link.description,
         keywords: link.keywords,
+        // The Next router, the same as the sidebar's `Link`s. It adds the
+        // trailing slash `trailingSlash: true` asks for, so the request goes
+        // straight to the real file. `window.location` sent `/docs/button`
+        // bare, which made nginx redirect, and that redirect pointed at the
+        // pod's private port 8080.
         onSelect: () => {
-          window.location.href = link.href;
+          router.push(link.href);
         },
       })),
-    [componentLinks],
+    [componentLinks, router],
   );
 
   /**
@@ -227,14 +233,21 @@ export function DocsShell({
             </NavbarStart>
             <NavbarEnd>
               <ThemeController aria-label="Switch between light and dark" />
+              {/* Shaped like a search field, with an icon and room to read,
+                  because a small "Search" button in the corner was easy to
+                  miss. It still opens the palette; it is not a real input. */}
               <Button
-                size="sm"
                 variant="outline"
                 color="neutral"
+                className="justify-between gap-3 sm:w-64"
+                aria-label="Search the docs"
                 onClick={() => setPaletteOpen(true)}
               >
-                Search
-                <kbd className="kbd kbd-sm ms-2">⌘K</kbd>
+                <span className="flex items-center gap-2">
+                  <SearchIcon />
+                  <span className="hidden sm:inline">Search docs</span>
+                </span>
+                <kbd className="kbd kbd-sm hidden sm:inline-flex">⌘K</kbd>
               </Button>
             </NavbarEnd>
           </Navbar>
@@ -267,6 +280,23 @@ function MenuIcon() {
       className="size-5"
     >
       <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className="size-4"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
     </svg>
   );
 }
